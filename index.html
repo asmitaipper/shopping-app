@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shopping App – Full‑Stack Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header / navigation -->
+    <header class="header">
+      <div class="logo">ShopFlow</div>
+      <nav class="nav">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#" class="nav-link">Categories</a>
+        <a href="#" class="nav-link">Deals</a>
+        <a href="#" class="nav-link">Orders</a>
+      </nav>
+      <div class="header-actions">
+        <input
+          type="search"
+          id="searchInput"
+          class="search"
+          placeholder="Search products, brands..."
+          aria-label="Search products"
+        />
+        <button class="icon-btn" id="cartButton" aria-label="View cart">
+          🛒 <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Layout -->
+    <main class="main">
+      <!-- Left: UX / journey panel -->
+      <aside class="side-panel" aria-label="UX artifacts">
+        <h2 class="side-title">UX Artifacts</h2>
+        <ul class="chip-list">
+          <li class="chip">Personas</li>
+          <li class="chip">User journeys</li>
+          <li class="chip">Wireflows</li>
+          <li class="chip">Error state matrix</li>
+        </ul>
+
+        <section class="panel-section">
+          <h3 class="panel-label">Heuristic notes</h3>
+          <p class="panel-text">
+            Focused on clear affordances, minimal cognitive load in checkout,
+            and strong visual feedback for cart and inventory changes.
+          </p>
+        </section>
+
+        <section class="panel-section">
+          <h3 class="panel-label">Backend simulation</h3>
+          <p class="panel-text">
+            Frontend reads from an in‑memory inventory, mimicking a MySQL table
+            with stock levels and simple update rules.
+          </p>
+        </section>
+      </aside>
+
+      <!-- Right: main content -->
+      <section class="content">
+        <!-- Case-study hero -->
+        <section class="hero">
+          <div class="hero-main">
+            <p class="eyebrow">Case Study – Shopping Application</p>
+            <h1>End‑to‑end shopping flow with simulated backend.</h1>
+            <p class="hero-subtitle">
+              Prototype built from UI/UX research through frontend implementation
+              and backend‑style inventory logic, validated with user walkthroughs.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-btn" id="startTest">
+                Start test session
+              </button>
+              <button class="ghost-btn" id="showErrors">
+                Show error states
+              </button>
+            </div>
+            <p class="hero-note">
+              Buttons above emulate user validation flows and stress scenarios
+              you tested in the prototype.
+            </p>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-label">Task success rate</span>
+              <span class="metric-value" id="taskSuccess">82%</span>
+              <span class="metric-caption">
+                simulated after interaction refinements
+              </span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Checkout errors</span>
+              <span class="metric-value" id="errorRate">‑24%</span>
+              <span class="metric-caption">
+                reduction after error‑state redesign
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Product / inventory grid -->
+        <section class="products">
+          <header class="products-header">
+            <h2>Inventory (simulated)</h2>
+            <span class="products-meta" id="inventoryMeta">
+              Connected to mock MySQL‑style inventory.
+            </span>
+          </header>
+
+          <div class="product-grid" id="productGrid">
+            <!-- JS will insert product cards -->
+          </div>
+        </section>
+
+        <!-- Cart + validation log -->
+        <section class="bottom-layout">
+          <section class="cart" aria-label="Cart">
+            <header class="cart-header">
+              <h2>Your cart</h2>
+              <span class="cart-meta" id="cartSummary">0 items · ₹0</span>
+            </header>
+            <ul class="cart-list" id="cartList">
+              <!-- Cart items -->
+            </ul>
+            <footer class="cart-footer">
+              <button class="checkout-btn" id="checkoutBtn">
+                Proceed to checkout
+              </button>
+              <p class="cart-note" id="cartNote">
+                Simulated checkout: triggers error/success states for testing.
+              </p>
+            </footer>
+          </section>
+
+          <section class="log" aria-label="User validation log">
+            <header class="log-header">
+              <h2>User validation log</h2>
+              <button class="clear-log" id="clearLog">Clear</button>
+            </header>
+            <ul class="log-list" id="logList">
+              <li>Session ready. Invite user to complete: “Add 2 items and checkout”.</li>
+            </ul>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
